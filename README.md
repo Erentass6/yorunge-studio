@@ -1,5 +1,7 @@
 # Yörünge Studio
 
+**[Tarayıcıda deneyin](https://erentass6.github.io/yorunge-studio/)**
+
 Bir eğriyi katman katman döndürerek geometrik desenler üretin. Çizimi istediğiniz yerde durdurup o ana kadar oluşan deseni **SVG** veya **2400 × 2400 piksel PNG** olarak kaydedebilirsiniz.
 
 ![Gelgit deseni, dokuz yaprak ve 52 katmanla mavi, mor ve pembe tonlarında çizilmiş bir sarmal](gelgit.png)
