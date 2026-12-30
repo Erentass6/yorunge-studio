@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0e111a">
+  <title>Yörünge Studio · Geometrik desen tasarımı</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="geometry.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.5-1.4 5-3.5M14 9c1.4-2 2.3-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.9a1.5 1.5 0 0 1 2.3-1.3l12 7.1a1.5 1.5 0 0 1 0 2.6l-12 7.1A1.5 1.5 0 0 1 6 19.1Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14m8-14v14"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7" stroke-width="3"/></symbol>
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M3 9h11a6 6 0 0 1 0 12h-3M8 4 3 9l5 5"/></symbol>
+  </svg>
+  <div class="shell">
+    <header>
+      <h1>
+        <svg aria-hidden="true" class="mark" viewBox="-22 -22 44 44">
+          <ellipse rx="20" ry="8" transform="rotate(-45)"/>
+          <ellipse rx="20" ry="8" transform="rotate(15)"/>
+          <ellipse rx="20" ry="8" transform="rotate(75)"/>
+          <circle r="2.6" fill="currentColor" stroke="none"/>
+        </svg>
+        <span>Yörünge <span class="light">Studio</span></span>
+      </h1>
+      <div class="toolbar">
+        <button class="quiet" id="random"><svg><use href="#shuffle"/></svg>Rastgele</button>
+        <span class="divider"></span>
+        <button id="png"><svg><use href="#down"/></svg>PNG indir</button>
+        <button id="svg" class="primary"><svg><use href="#down"/></svg>SVG indir</button>
+      </div>
+    </header>
+    <main>
+      <section id="stage" aria-label="Desen önizlemesi">
+        <div class="stage-title">
+          <span id="name">Gelgit</span>
+          <span class="meta">2400 × 2400 px</span>
+        </div>
+        <div class="history">
+          <button id="undoBtn" class="icon" aria-label="Geri al" title="Geri al (Ctrl + Z)" disabled><svg><use href="#undo"/></svg></button>
+          <button id="redoBtn" class="icon" aria-label="Yinele" title="Yinele (Ctrl + Shift + Z)" disabled><svg><use href="#undo"/></svg></button>
+        </div>
+        <div class="view">
+          <canvas width="1600" height="1600" id="art" role="img" aria-label="Geometrik desen"></canvas>
+        </div>
+        <div class="player">
+          <button class="icon" id="playBtn" aria-label="Çizimi oynat" title="Çizimi oynat"><svg><use href="#play"/></svg></button>
+          <input type="range" min="1" max="52" value="52" id="progress" aria-label="Görünen katman sayısı">
+          <span class="counter" id="count"></span>
+          <button class="icon" id="expandBtn" aria-label="Önizlemeyi büyüt" title="Önizlemeyi büyüt"><svg><use href="#expand"/></svg></button>
+        </div>
+      </section>
+      <aside aria-label="Desen düzenleyici">
+        <section>
+          <h2>Hazır desenler</h2>
+          <div id="presets" class="options"></div>
+        </section>
+        <section>
+          <div class="section-head">
+            <h2>Geometri</h2>
+            <button id="resetBtn" class="quiet"><svg><use href="#reset"/></svg>Sıfırla</button>
+          </div>
+          <div id="parameters"></div>
+        </section>
+        <section>
+          <div class="section-head"><h2>Renk paleti</h2><span id="paletteName"></span></div>
+          <div id="palettes" class="options"></div>
+        </section>
+        <section class="export">
+          <label class="switch">
+            <input type="checkbox" id="alpha"><span class="track"></span>
+            <span>Saydam arka plan</span>
+          </label>
+          <span class="hint">PNG ve SVG için</span>
+        </section>
+      </aside>
+    </main>
+  </div>
+  <div role="status" id="status"></div>
+  <noscript>Deseni düzenlemek için JavaScript'i etkinleştirin.</noscript>
+</body>
+</html>
